@@ -1,0 +1,49 @@
+---
+import { profile, philosophy, education } from '../data/portfolio';
+---
+<section class="section" id="about" aria-labelledby="about-h">
+  <div class="wrap">
+    <p class="eyebrow" data-reveal><b>06</b> About</p>
+    <h2 id="about-h" class="h2" data-reveal>A journey across data, decisions and <em>intelligent systems.</em></h2>
+
+    <div class="about-grid">
+      <div class="sticky" data-reveal>
+        <p class="big" style="margin-bottom:1.2em">{profile.bio[0]}</p>
+        <p class="sub">{profile.bio[1]}</p>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:28px">{profile.industries.map((i) => <span class="chip">{i}</span>)}</div>
+      </div>
+      <div>
+        <div class="prose" data-reveal>{profile.extended.map((p) => <p>{p}</p>)}</div>
+        <div class="bring">
+          <p class="eyebrow" style="margin-bottom:22px" data-reveal>What I bring</p>
+          <ol>
+            {philosophy.bring.map((b, i) => <li data-reveal><span class="n">{String(i + 1).padStart(2, '0')}</span><div><h4>{b.t}</h4><p>{b.d}</p></div></li>)}
+          </ol>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top:130px">
+      <p class="eyebrow" data-reveal>Delivery philosophy</p>
+      <h3 class="h2" style="font-size:clamp(1.9rem,4vw,3.3rem)" data-reveal>How I approach <em>technology problems.</em></h3>
+      <p class="lead" style="margin-top:22px" data-reveal>{philosophy.intro}</p>
+      <div class="steps">
+        {philosophy.steps.map((s, i) => <div class="step" data-reveal style={`--d:${(i % 3) * 80}ms`}><span class="n">STEP {String(i + 1).padStart(2, '0')}</span><h4>{s.t}</h4><p>{s.d}</p></div>)}
+      </div>
+      <p class="label" style="margin-top:64px" data-reveal>Working principles</p>
+      <ul class="principles">{philosophy.principles.map((p) => <li data-reveal>{p}</li>)}</ul>
+    </div>
+
+    <div class="edu">
+      <div class="card spot" data-reveal>
+        <span class="label">Education</span>
+        <h4>{education.degree}</h4>
+        <p style="color:var(--ink2);font-size:.95rem">{education.school} · {education.year}</p>
+      </div>
+      <div class="card spot" data-reveal style="--d:90ms">
+        <span class="label">Languages</span>
+        <div class="langs">{education.languages.map((l) => <div><b>{l.l}</b><span>{l.level}</span></div>)}</div>
+      </div>
+    </div>
+  </div>
+</section>

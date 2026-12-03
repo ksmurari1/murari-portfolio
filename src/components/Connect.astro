@@ -1,0 +1,22 @@
+---
+import Icon from './Icon.astro';
+import { connect, links, profile, nav } from '../data/portfolio';
+---
+<section class="section connect dark-zone" id="connect" aria-labelledby="con-h" style="padding-block:clamp(90px,13vw,190px)">
+  <div class="wrap">
+    <p class="eyebrow" data-reveal><b>07</b> Connect</p>
+    <h2 id="con-h" class="h2" data-reveal>Connect, exchange ideas and <em>explore technology.</em></h2>
+    <p class="lead" data-reveal style="--d:100ms">{connect.text}</p>
+    <div class="connect-links" data-reveal style="--d:180ms">
+      <a class="btn" href={links.linkedin} target="_blank" rel="noopener noreferrer"><Icon name="linkedin" /><span class="roll"><span>LinkedIn</span><span aria-hidden="true">LinkedIn</span></span></a>
+      <a class="btn btn-ghost" href={links.github} target="_blank" rel="noopener noreferrer"><Icon name="github" /><span class="roll"><span>GitHub</span><span aria-hidden="true">GitHub</span></span></a>
+      {links.email && <a class="btn btn-ghost" href={`mailto:${links.email}`}><Icon name="mail" /><span class="roll"><span>Email</span><span aria-hidden="true">Email</span></span></a>}
+    </div>
+  </div>
+</section>
+<footer class="site-footer dark-zone">
+  <div class="wrap foot">
+    <span>© {new Date().getFullYear()} {profile.name} · {profile.title}</span>
+    <nav aria-label="Footer">{nav.map((n) => <a href={`/#${n.id}`}>{n.label}</a>)}</nav>
+  </div>
+</footer>

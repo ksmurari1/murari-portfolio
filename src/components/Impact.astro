@@ -1,0 +1,53 @@
+---
+import Icon from './Icon.astro';
+import { metrics, caseStudies } from '../data/portfolio';
+---
+<section class="section band" id="impact" aria-labelledby="imp-h">
+  <div class="wrap">
+    <p class="eyebrow" data-reveal><b>03</b> Enterprise impact</p>
+    <h2 id="imp-h" class="h2" data-reveal>Scale, always shown <em>in context.</em></h2>
+    <p class="lead" style="margin-top:22px" data-reveal>Each figure keeps its original context. They describe different programmes and are not additive totals.</p>
+
+    <div class="metrics">
+      {metrics.map((m, i) => (
+        <div class={`metric ${m.label.startsWith('Reduction') ? 'hot' : ''} ${m.value.includes('/') ? 'long' : ''}`} data-reveal style={`--d:${(i % 4) * 70}ms`}>
+          <b data-count={m.count} data-prefix={m.prefix ?? ''} data-suffix={m.suffix ?? ''}>{m.value}</b>
+          <div><strong>{m.label}</strong><p>{m.note}</p></div>
+        </div>
+      ))}
+    </div>
+    <p class="fine" data-reveal>Selected professional metrics from enterprise delivery. Customer and employer names are intentionally omitted.</p>
+
+    <div class="cs" data-cs>
+      <div>
+        <p class="label" style="margin-bottom:18px">Selected enterprise case studies</p>
+        <div class="cs-list" role="tablist" aria-label="Case studies">
+          {caseStudies.map((c, i) => (
+            <button class="cs-tab" role="tab" type="button" id={`tab-${c.slug}`} aria-controls={`panel-${c.slug}`} aria-selected={i === 0 ? 'true' : 'false'} data-cs-tab={c.slug}>
+              <span class="n">CASE {c.n} · {c.domain}</span>
+              <strong>{c.title}</strong>
+            </button>
+          ))}
+        </div>
+      </div>
+      <div>
+        {caseStudies.map((c, i) => (
+          <article class="cs-panel" role="tabpanel" id={`panel-${c.slug}`} aria-labelledby={`tab-${c.slug}`} hidden={i !== 0} data-cs-panel={c.slug}>
+            <div class="cs-head">
+              <div><span class="chip chip-accent">{c.domain}</span><h3>{c.title}</h3></div>
+              <div class="stat"><b>{c.stat.value}</b><span>{c.stat.label}</span></div>
+            </div>
+            <div class="cs-cols">
+              <div><h5>Challenge</h5><p>{c.challenge}</p></div>
+              <div><h5>Outcome</h5><p>{c.outcome}</p></div>
+            </div>
+            <div class="cs-foot">
+              <div class="chips">{c.tech.slice(0, 5).map((t) => <span class="chip">{t}</span>)}</div>
+              <a class="btn btn-sm" href={`/work/${c.slug}/`}><span class="roll"><span>Open case study</span><span aria-hidden="true">Open case study</span></span><Icon name="arrow-ur" /></a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>

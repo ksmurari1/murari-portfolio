@@ -1,0 +1,109 @@
+---
+import Icon from './Icon.astro';
+import { profile, heroKpis, categories } from '../data/portfolio';
+const catHues = ['#4b36d6', '#5a56e6', '#6c78f2', '#4f9bf0', '#35b5e8'];
+const kpiIcons = ['clock', 'layers', 'chart', 'sparkles'];
+const disc = [
+  { label: 'BI & analytics', color: '#4b36d6' },
+  { label: 'Business analysis', color: '#6c8cff' },
+  { label: 'Data visualization', color: '#35c2e8' },
+  { label: 'Enterprise AI', color: '#a592ff' },
+];
+---
+<section id="overview" class="hero dark-zone">
+  <canvas class="hero-field" data-field aria-hidden="true"></canvas>
+  <div class="hero-glow" aria-hidden="true"></div>
+  <div class="hero-beam" aria-hidden="true"></div>
+  <div class="wrap hero-text">
+    <p class="hero-pill" data-reveal><i>Profile</i>{profile.title}</p>
+    <h1 class="h1" data-reveal style="--d:80ms">From enterprise data to <em>intelligent solutions.</em></h1>
+    <p class="lead" data-reveal style="--d:160ms">{profile.heroText}</p>
+    <div class="hero-actions" data-reveal style="--d:240ms">
+      <a class="btn" href="#work"><span class="roll"><span>Explore selected work</span><span aria-hidden="true">Explore selected work</span></span><Icon name="arrow-ur" /></a>
+      <a class="btn btn-ghost" href="#about"><span class="roll"><span>Read my story</span><span aria-hidden="true">Read my story</span></span><Icon name="arrow-r" /></a>
+    </div>
+    <p class="identity" data-reveal style="--d:320ms">{profile.identityLine.map((t) => <span>{t}</span>)}</p>
+  </div>
+
+  <div class="wrap showcase" data-showcase>
+    <div class="report" data-report>
+      <div class="report-top">
+        <span class="sq" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span>murari-k · portfolio report</span>
+        <span>Page 1 / 5</span>
+      </div>
+      <div class="report-body">
+        <div class="rail" aria-hidden="true">
+          <a class="on" href="#overview" tabindex="-1"><Icon name="home" /></a>
+          <a href="#expertise" tabindex="-1"><Icon name="layers" /></a>
+          <a href="#impact" tabindex="-1"><Icon name="chart" /></a>
+          <a href="#work" tabindex="-1"><Icon name="panel" /></a>
+          <a href="#recognition" tabindex="-1"><Icon name="award" /></a>
+        </div>
+        <div class="report-main">
+          <div class="r-head r-card" style="--i:0">
+            <div><h3>Portfolio overview</h3><p>Technology &amp; AI transformation · selected measures</p></div>
+            <span class="r-tag"><i></i>Interactive report</span>
+          </div>
+          <div class="kpis">
+            {heroKpis.map((k, i) => (
+              <div class="kpi r-card" style={`--i:${i + 1}`}>
+                <span class="kpi-ico"><Icon name={kpiIcons[i]} /></span>
+                <b data-rcount={k.count ?? ''} data-prefix={k.prefix ?? ''} data-suffix={k.suffix ?? ''}>{k.value}</b>
+                <span class="kpi-l">{k.label}</span>
+              </div>
+            ))}
+          </div>
+          <div class="rep-grid">
+            <div class="panel r-card" style="--i:5">
+              <h4>Delivery by category<small>scope</small></h4>
+              <div class="cats">
+                {categories.map((c, i) => (
+                  <div class="cat" style={`--bi:${i};--c:${catHues[i]}`}>
+                    <i class="cat-f"></i><span class="cat-l">{c}</span><Icon name="check" />
+                  </div>
+                ))}
+              </div>
+            </div>
+            <div class="panel r-card" style="--i:6">
+              <h4>Four equal disciplines<small>focus</small></h4>
+              <div class="donut-wrap">
+                <svg class="donut" viewBox="0 0 120 120" aria-hidden="true">
+                  <circle class="d-track" cx="60" cy="60" r="44" pathLength="100" />
+                  {disc.map((d, i) => <circle class="d-seg" cx="60" cy="60" r="44" pathLength="100" stroke={d.color} style={`--o:${-(i * 25)};--di:${i}`} />)}
+                </svg>
+                <ul class="legend">{disc.map((d) => <li><i style={`background:${d.color}`}></i>{d.label}</li>)}</ul>
+              </div>
+            </div>
+            <div class="panel r-card" style="--i:7">
+              <h4>Impact measures<small>reported</small></h4>
+              <div class="est">
+                <div class="est-row" style="--w:.05;--bi:0"><span>~286 workspaces governed</span><span class="bar-t"><i class="bar-f"></i></span></div>
+                <div class="est-row" style="--w:1;--bi:1"><span>~5,700 reports governed</span><span class="bar-t"><i class="bar-f"></i></span></div>
+              </div>
+              <div class="range">
+                <span class="range-l">Reduction in report-generation time</span>
+                <div class="range-t"><i class="range-f"></i><b>30–50%</b></div>
+                <div class="range-s"><span>0</span><span>50</span><span>100%</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="panel flowp r-card" style="--i:8">
+            <h4>From context to intelligence<small>flow</small></h4>
+            <div class="flow">
+              <div class="flow-node" style="--fi:0"><small>01</small>Business context</div>
+              <div class="flow-node" style="--fi:1"><small>02</small>Data architecture</div>
+              <div class="flow-node" style="--fi:2"><small>03</small>Decision analytics</div>
+              <div class="flow-node" style="--fi:3"><small>04</small>AI agents</div>
+            </div>
+            <div class="flow-rail">Governance · traceability · human review</div>
+          </div>
+        </div>
+      </div>
+      <div class="report-tabs" aria-hidden="true">
+        <a class="on" href="#overview" tabindex="-1">Overview</a><a href="#expertise" tabindex="-1">Expertise</a><a href="#impact" tabindex="-1">Enterprise Impact</a><a href="#work" tabindex="-1">Selected Work</a><a href="#recognition" tabindex="-1">Recognition</a>
+      </div>
+    </div>
+    <div class="dwell" aria-hidden="true"></div>
+  </div>
+</section>

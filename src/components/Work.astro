@@ -1,0 +1,46 @@
+---
+import Icon from './Icon.astro';
+import { work, categories, statusMeaning } from '../data/portfolio';
+const counts: Record<string, number> = {};
+work.forEach((w) => (counts[w.category] = (counts[w.category] ?? 0) + 1));
+---
+<section class="section" id="work" aria-labelledby="work-h">
+  <div class="wrap">
+    <p class="eyebrow" data-reveal><b>04</b> Selected work</p>
+    <h2 id="work-h" class="h2" data-reveal>Enterprise delivery and <em>personal builds,</em> in one place.</h2>
+    <p class="lead" style="margin-top:22px" data-reveal>Each card is labelled honestly: enterprise delivery or personal build, with a clear maturity status. Not every repository is a production system.</p>
+
+    <div class="tools-row" data-work-tools data-reveal>
+      <div class="filters" role="group" aria-label="Filter by category">
+        <button class="filter" type="button" aria-pressed="true" data-filter="All">All <small>{work.length}</small></button>
+        {categories.map((c) => <button class="filter" type="button" aria-pressed="false" data-filter={c}>{c} <small>{counts[c] ?? 0}</small></button>)}
+      </div>
+      <label class="search"><span class="sr-only">Search work</span><Icon name="search" /><input type="search" placeholder="Search work or technology" data-search /></label>
+    </div>
+    <p class="sr-only" aria-live="polite" data-live></p>
+
+    <div class="grid" data-grid>
+      {work.map((w) => (
+        <a class={`card work spot ${w.featured ? 'feature' : ''}`} href={w.href} {...(w.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})} data-cat={w.category} data-text={`${w.title} ${w.desc} ${w.tech.join(' ')} ${w.category} ${w.kind}`.toLowerCase()}>
+          <div class="work-top">
+            <span class="label">{w.kind}</span>
+            <span class={`status s-${w.status}`}>{w.status}</span>
+          </div>
+          <h3>{w.title}</h3>
+          <p>{w.desc}</p>
+          {w.featured && <div class="arch" aria-hidden="true"><span>Extract</span><span>Index</span><span>Agents</span><span>Human review</span><span>TMDL model</span></div>}
+          <div class="work-foot">
+            <div class="chips"><span class="chip chip-accent">{w.category}</span>{w.statusNote && <span class="chip chip-accent">{w.statusNote}</span>}{w.tech.map((t) => <span class="chip">{t}</span>)}</div>
+            <div class="work-link"><span>{w.external ? 'View on GitHub' : 'Read case study'}</span><span><Icon name="arrow-ur" /></span></div>
+          </div>
+        </a>
+      ))}
+    </div>
+    <div class="empty" data-empty>No work matches that search. Try another keyword or clear the filter.</div>
+
+    <details class="legend" data-reveal>
+      <summary>How to read the status labels</summary>
+      <dl>{Object.entries(statusMeaning).map(([k, v]) => <><dt>{k}</dt><dd>{v}</dd></>)}</dl>
+    </details>
+  </div>
+</section>

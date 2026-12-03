@@ -1,0 +1,47 @@
+---
+import '../styles/global.css';
+import { profile, links } from '../data/portfolio';
+const { title = `${profile.name} | ${profile.title}`, description = `${profile.heroText}` } = Astro.props as { title?: string; description?: string };
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const ld = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: profile.name,
+  jobTitle: profile.title,
+  url: Astro.site?.toString(),
+  sameAs: [links.linkedin, links.github],
+  knowsAbout: ['Business Intelligence', 'Power BI', 'Microsoft Fabric', 'Data Visualization', 'Generative AI', 'Agentic AI', 'RAG'],
+};
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="theme-color" content="#0a0812" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta name="twitter:card" content="summary" />
+    <script is:inline>
+      try {
+        document.documentElement.classList.add('js');
+        var t = localStorage.getItem('mk-theme');
+        if (t) document.documentElement.dataset.theme = t;
+      } catch (e) {}
+    </script>
+    <script type="application/ld+json" set:html={JSON.stringify(ld)} />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <slot />
+    <script>
+      import '../scripts/site';
+    </script>
+  </body>
+</html>

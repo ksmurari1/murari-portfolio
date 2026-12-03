@@ -1,0 +1,48 @@
+---
+import Base from '../../layouts/Base.astro';
+import Header from '../../components/Header.astro';
+import Connect from '../../components/Connect.astro';
+import Icon from '../../components/Icon.astro';
+import { caseStudies } from '../../data/portfolio';
+
+export function getStaticPaths() {
+  return caseStudies.map((c, i) => ({
+    params: { slug: c.slug },
+    props: { c, prev: caseStudies[(i + caseStudies.length - 1) % caseStudies.length], next: caseStudies[(i + 1) % caseStudies.length] },
+  }));
+}
+const { c, prev, next } = Astro.props;
+---
+<Base title={`${c.title} | Murari K`} description={c.short}>
+  <Header home={false} />
+  <main id="main">
+    <section class="detail-hero dark-zone">
+      <div class="wrap">
+        <a class="back" href="/#impact"><Icon name="arrow-r" />Selected work</a>
+        <p class="eyebrow" style="margin-top:44px"><b>Case {c.n}</b> {c.domain}</p>
+        <h1 class="h1-detail" style="font:500 clamp(2.4rem,6vw,5rem)/1.02 var(--font-display);letter-spacing:-.05em;margin-top:26px;max-width:18ch;text-wrap:balance">{c.title}</h1>
+        <p class="lead" style="margin-top:24px">{c.short}</p>
+      </div>
+    </section>
+    <div class="wrap detail-wrap">
+      <aside class="detail-meta">
+        <dl>
+          <div><dt>Context</dt><dd>{c.domain} · anonymized industry context</dd></div>
+          <div><dt>Headline</dt><dd><span class="serif" style="font-size:2.4rem;line-height:1">{c.stat.value}</span><br /><span class="label">{c.stat.label}</span></dd></div>
+          <div><dt>Technology</dt><dd><div class="chips">{c.tech.map((t) => <span class="chip">{t}</span>)}</div></dd></div>
+        </dl>
+      </aside>
+      <div class="detail">
+        <section><h2>Challenge</h2><p>{c.challenge}</p></section>
+        <section class="dim"><h2>Approach</h2><p>{c.approach}</p></section>
+        <section><h2>Outcome</h2><p>{c.outcome}</p></section>
+        <section class="dim"><h2>What it demonstrates</h2><p>{c.demonstrates}</p></section>
+      </div>
+    </div>
+    <div class="wrap pn">
+      <a href={`/work/${prev.slug}/`}><span class="label">← Previous</span><strong>{prev.title}</strong></a>
+      <a href={`/work/${next.slug}/`}><span class="label">Next →</span><strong>{next.title}</strong></a>
+    </div>
+  </main>
+  <Connect />
+</Base>

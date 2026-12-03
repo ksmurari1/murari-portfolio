@@ -1,0 +1,31 @@
+---
+import { profile, marquee } from '../data/portfolio';
+const words = profile.positioning.split(' ');
+const loop = [...marquee, ...marquee];
+---
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    {loop.map((m) => <span>{m}</span>)}
+  </div>
+</div>
+
+<section class="section" id="positioning" aria-labelledby="pos-h">
+  <div class="wrap-narrow">
+    <p class="eyebrow" data-reveal><b>01</b> Overview</p>
+    <h2 id="pos-h" class="sr-only">Positioning</h2>
+    <p class="statement" data-words>{words.map((w) => <span class="w">{w} </span>)}</p>
+    <div class="pair">
+      <div data-reveal>
+        <p class="label">The differentiator</p>
+        <p class="serif" style="font-size:clamp(1.6rem,2.6vw,2.3rem);line-height:1.2;margin-top:14px;color:var(--ink)">{profile.differentiator}</p>
+      </div>
+      <div data-reveal style="--d:120ms">
+        <p class="label">Where I have worked</p>
+        <div class="chips" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:16px">
+          {profile.industries.map((i) => <span class="chip chip-accent">{i}</span>)}
+        </div>
+        <p style="margin-top:22px">Domain depth across mining, life sciences, retail and financial services, paired with a builder's habit of shipping working systems.</p>
+      </div>
+    </div>
+  </div>
+</section>

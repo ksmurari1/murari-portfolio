@@ -1,0 +1,33 @@
+---
+import Icon from './Icon.astro';
+import { nav, profile } from '../data/portfolio';
+const { home = true } = Astro.props as { home?: boolean };
+const prefix = home ? '' : '/';
+---
+<header class="site-header" data-header>
+  <div class="bar">
+    <a class="brand" href={home ? '#overview' : '/'} aria-label={`${profile.name} home`}>
+      <span class="brand-mark">MK</span>
+      <span>{profile.name}<small>AI Transformation</small></span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      {nav.filter((n) => n.id !== 'overview' && n.id !== 'connect').map((n) => <a href={`${prefix}#${n.id}`} data-nav={n.id}>{n.label}</a>)}
+    </nav>
+    <div class="hdr-actions">
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="Toggle light and dark theme">
+        <Icon name="moon" class="theme-moon" />
+        <Icon name="sun" class="theme-sun" />
+      </button>
+      <a class="btn btn-sm hdr-cta" href={`${prefix}#connect`}>
+        <span class="roll"><span>Connect</span><span aria-hidden="true">Connect</span></span>
+        <Icon name="arrow-ur" />
+      </a>
+      <button class="icon-btn menu-btn" type="button" data-menu-toggle aria-label="Open menu" aria-expanded="false">
+        <Icon name="menu" />
+      </button>
+    </div>
+  </div>
+</header>
+<div class="mobile-menu" data-menu aria-hidden="true">
+  {nav.map((n, i) => <a href={`${prefix}#${n.id}`} data-menu-link>{n.label}<span>{String(i + 1).padStart(2, '0')}</span></a>)}
+</div>

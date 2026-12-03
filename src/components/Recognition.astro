@@ -1,0 +1,24 @@
+---
+import { recognition } from '../data/portfolio';
+---
+<section class="section band" id="recognition" aria-labelledby="rec-h">
+  <div class="wrap">
+    <p class="eyebrow" data-reveal><b>05</b> Recognition</p>
+    <h2 id="rec-h" class="h2" data-reveal>Recognition for <em>craft and consistency.</em></h2>
+    <div class="rec">
+      <article class="rec-feature" data-reveal>
+        <span class="label">Featured achievement</span>
+        <div>
+          <b>{recognition.feature.value}</b>
+          <h3>{recognition.feature.title} · {recognition.feature.detail}</h3>
+          <p>{recognition.feature.note}</p>
+        </div>
+      </article>
+      <ul class="rec-list">
+        {recognition.items.map((r, i) => (
+          <li data-reveal style={`--d:${i * 70}ms`}><span class="n">{String(i + 1).padStart(2, '0')}</span><div><h4>{r.title}</h4><p>{r.detail}</p></div></li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>

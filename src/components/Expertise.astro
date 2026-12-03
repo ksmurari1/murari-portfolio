@@ -1,0 +1,33 @@
+---
+import Icon from './Icon.astro';
+import { expertise, toolkit } from '../data/portfolio';
+---
+<section class="section" id="expertise" aria-labelledby="exp-h" style="padding-top:0">
+  <div class="wrap">
+    <p class="eyebrow" data-reveal><b>02</b> Expertise</p>
+    <h2 id="exp-h" class="h2" data-reveal>Four disciplines.<br /><em>One connected perspective.</em></h2>
+    <p class="lead" style="margin-top:22px" data-reveal>Four capability pillars receive equal prominence: business understanding, data foundations, decision experience and applied AI.</p>
+
+    <div class="pillars">
+      {expertise.map((p, i) => (
+        <article class="card pillar spot" data-reveal style={`--d:${(i % 2) * 90}ms`}>
+          <div class="pillar-top"><span class="n">{p.n} / 04</span><span class="pillar-ico"><Icon name={p.icon} /></span></div>
+          <h3>{p.title}</h3>
+          <p>{p.summary}</p>
+          <ul class="skills">{p.skills.map((s) => <li>{s}</li>)}</ul>
+        </article>
+      ))}
+    </div>
+
+    <div class="toolkit">
+      <p class="eyebrow" data-reveal>Technology toolkit</p>
+      <h3 class="h2" style="font-size:clamp(1.8rem,3.6vw,2.8rem);margin-bottom:34px" data-reveal>The tools I <em>work with.</em></h3>
+      {toolkit.map((g) => (
+        <div class="tool-row" data-reveal>
+          <h4>{g.group}</h4>
+          <div class="chips">{g.items.map((t) => <span class="chip">{t}</span>)}</div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
